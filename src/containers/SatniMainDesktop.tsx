@@ -5,7 +5,7 @@ import ArticlesSheet from "../features/article/ArticlesSheet";
 import InfiniteStems from "../features/infinitestems/InfiniteStems";
 import useStems from "../features/infinitestems/InfiniteStems.hooks";
 import setSearchListClickedItem from "../operations/mutations/setSearchListClickedItem";
-import { locationParser } from "../utils";
+import { lemmaPath, locationParser } from "../utils";
 import StatusBar from "./StatusBar";
 import { WelcomeHeader } from "./Welcome";
 
@@ -42,12 +42,11 @@ const SatniMainDesktop: React.FC<SatniMainDesktopProps> = ({
     // - OR no lemma is currently selected (initial search)
     if (firstStem && (firstStemChanged || !currentLemma)) {
       const { currentDict } = locationParser(location.pathname);
-      const path = currentDict ? `${currentDict}/${firstStem}` : firstStem;
 
       // Set clicked item to index 0 and navigate to first result
       setSearchListClickedItem(0);
       history.push({
-        pathname: `/${path}`,
+        pathname: lemmaPath(firstStem, currentDict),
         search: location.search,
       });
 

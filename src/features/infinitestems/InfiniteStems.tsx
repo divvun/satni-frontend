@@ -12,7 +12,7 @@ import InfiniteLoader from "react-window-infinite-loader";
 import setSearchListClickedItem from "../../operations/mutations/setSearchListClickedItem";
 import { GET_SEARCH_LIST_CLICKED_ITEM } from "../../operations/queries/getSearchListClickedItem";
 import { GET_SEARCH_MODE } from "../../operations/queries/getSearchMode";
-import { locationParser } from "../../utils";
+import { lemmaPath, locationParser } from "../../utils";
 import useStems from "./InfiniteStems.hooks";
 import SearchInfo from "./SearchInfo";
 
@@ -129,15 +129,13 @@ const InfiniteStems: React.FC<InfiniteStemsProps> = ({ searchExpression }) => {
                     <Typography component="span">{truncStem}</Typography>
                   );
 
-                  const path =
-                    currentDict && !currentLemma
-                      ? `${currentDict}/${stemValue}`
-                      : stemValue;
-
                   const handleClick = () => {
                     setSearchListClickedItem(index);
                     history.push({
-                      pathname: `/${path}`,
+                      pathname: lemmaPath(
+                        stemValue,
+                        currentLemma ? "" : currentDict
+                      ),
                       search: location.search,
                     });
                   };

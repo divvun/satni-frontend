@@ -27,7 +27,7 @@ const SatniMain: React.FC<SatniMainProps> = ({
     // @ts-ignore - React Router DOM v5 compatibility
     <Switch>
       {/* @ts-ignore - React Router DOM v5 compatibility */}
-      <Redirect from={`/article/${currentLemma}`} to={`/${currentLemma}`} />
+      <Redirect exact from="/article/:lemma" to="/:lemma" />
       {/* @ts-ignore - React Router DOM v5 compatibility */}
       <Redirect from="/details" to={`/${locationDict.lemma}`} />
       {/* @ts-ignore - React Router DOM v5 compatibility */}

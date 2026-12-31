@@ -16,7 +16,7 @@ import { useLocation, useHistory } from "react-router-dom";
 import { useQuery } from "@apollo/client/react";
 import useStems from "../infinitestems/InfiniteStems.hooks";
 import setSearchListClickedItem from "../../operations/mutations/setSearchListClickedItem";
-import { locationParser } from "../../utils";
+import { lemmaPath, locationParser } from "../../utils";
 import {
   GET_SEARCH_LIST_CLICKED_ITEM,
   type GetSearchListClickedItemQuery,
@@ -65,9 +65,7 @@ const ArticlesSheet: React.FC<ArticlesSheetProps> = ({
   const navigateToIndex = (index: number) => {
     const nextStem = stems[index]?.stem;
     if (!nextStem) return;
-    const pathname = currentDict
-      ? `/${currentDict}/${nextStem}`
-      : `/${nextStem}`;
+    const pathname = lemmaPath(nextStem, currentDict);
     history.push({ pathname, search: location.search });
     setSearchListClickedItem(index);
   };
