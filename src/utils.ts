@@ -260,13 +260,22 @@ export const availableLanguages: readonly string[] = [
   'rus',
 ] as const;
 
+export const lemmaPath = (lemma: string, dict = '') => {
+  const segment = lemma.replace(/[/?#]/g, encodeURIComponent);
+  return dict ? `/${dict}/${segment}` : `/${segment}`;
+};
+
+// history v4 already calls decodeURI. Only unescape the path delimiters above.
+const decodeLemma = (segment: string) =>
+  segment.replace(/%(?:2F|3F|23)/gi, decodeURIComponent);
+
 export const locationParser = (pathname: string): LocationParsed => {
   const parts = pathname.split('/');
 
   if (parts.length === 3) {
     return {
       currentDict: parts[1],
-      currentLemma: parts[2],
+      currentLemma: decodeLemma(parts[2]),
     };
   }
 
@@ -280,7 +289,7 @@ export const locationParser = (pathname: string): LocationParsed => {
 
     return {
       currentDict: '',
-      currentLemma: parts[1],
+      currentLemma: decodeLemma(parts[1]),
     };
   }
 
